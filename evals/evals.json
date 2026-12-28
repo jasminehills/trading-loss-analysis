@@ -1,0 +1,37 @@
+{
+  "skill_name": "trading-loss-analysis",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "risk_management_outsized_losers",
+      "prompt": "analyze the losses in evals/sample_data/risk_management_case.csv. i have a decent win rate but i suspect a few big losers are killing my profitability. tell me what's going on and what to do.",
+      "files": ["evals/sample_data/risk_management_case.csv"],
+      "expected_output": "a structured markdown findings report with a risk_management severity finding about outsized losers / stop violations, plus baseline metrics and a verdict.",
+      "assertions": []
+    },
+    {
+      "id": 2,
+      "eval_name": "process_failure_broken_setup",
+      "prompt": "review my losing trades in evals/sample_data/process_failure_case.csv. is my breakout_fade setup actually broken, or is this just bad luck? break it down by setup.",
+      "files": ["evals/sample_data/process_failure_case.csv"],
+      "expected_output": "findings report surfacing breakout_fade as a high/severity process_failure (high loss rate, negative expectancy), contrasting with pullback_long, with a verdict that the edge is broken not luck.",
+      "assertions": []
+    },
+    {
+      "id": 3,
+      "eval_name": "bad_luck_variance_only",
+      "prompt": "critically evaluate the downside in evals/sample_data/bad_luck_case.csv. am i losing because of a process problem or just variance?",
+      "files": ["evals/sample_data/bad_luck_case.csv"],
+      "expected_output": "findings report concluding losses are consistent with variance (bad_luck), win rate ~45%, avg loss ≈ avg win, no clustering or setup bias, verdict that there is no actionable process fix.",
+      "assertions": []
+    },
+    {
+      "id": 4,
+      "eval_name": "real_solana_scalp_high_conf_failures",
+      "prompt": "analyze the losses in evals/sample_data/solana_scalp_sample.jsonl (a solana scalping bot log). i keep taking trades at high confidence and they still fail. is raising my entry confidence threshold going to help, or is something deeper broken? break it down by strategy, exit reason, and confidence threshold.",
+      "files": ["evals/sample_data/solana_scalp_sample.jsonl"],
+      "expected_output": "findings report on jsonl event-stream data: very high loss rate, per-strategy loss rates, exit-reason autopsy (take_profit exits all losses), confidence sweep showing higher thresholds don't help (>=0.8 still 100% losses), verdict = broken process not bad luck — don't raise the threshold, fix the strategy/exit logic.",
+      "assertions": []
+    }
+  ]
+}
